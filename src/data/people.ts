@@ -7,11 +7,6 @@ export const pi = {
   role: 'Professor, Department of Integrated Design, Yonsei University',
   photo: 'media/people/sangwon-lee.jpg',
   email: 'sangwon.lee@yonsei.ac.kr',
-  interests: [
-    'Design Science: quantification of design rules',
-    'Design & AI: LLM, GAN, RL for design',
-    'Design in new media: AR/VR',
-  ],
   roles: [
     'Assistant, Associate & Full Professor, Dept. of Integrated Design, Yonsei University (2011–present)',
     'Executive Board Member, International Association of Societies of Design Research, IASDR (2026–present)',
