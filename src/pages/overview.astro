@@ -24,6 +24,21 @@ import Figure from '../components/Figure.astro';
       <Video slot="visual" name="ladle-stir" label="Ladle stirring simulation" />
     </Panel>
     <Panel>
+      <span class="lab">Stage 2 · Cup</span>
+      <h3>Cup shape and pour angle, learned together</h3>
+      <p>A cup pours particles into a fixed receiver. Its profile and beak are design variables; the tilt angle is the behavior. Share of particles that land in the receiver:</p>
+      <ul class="arrows">
+        <li>Start design: 36.8%</li>
+        <li>Behavior only (tilt 121.7°): 99.1%</li>
+        <li>Design only: 95.2%</li>
+        <li>Joint, best case (tilt 116.8°): 100%</li>
+      </ul>
+      <div slot="visual" class="white">
+        <Video name="cup-pour" label="Joint learning of cup design and pour angle with the receiver moved 1.0 farther: cup shape, pouring pose and learning curves" />
+      </div>
+      <Figure slot="after" name="cup-shapes" alt="Four cup shapes in 3D and tilted side views: start design, behavior only, design only, joint" caption="Cup shapes redrawn from the learned parameters: (a) start, (b) behavior only, (c) design only, (d) joint, best case" />
+    </Panel>
+    <Panel flip>
       <span class="lab">Finding</span>
       <h3>Representation matters</h3>
       <p class="ph">Explain why the shape representation changed and what that did to learning.</p>
@@ -32,13 +47,13 @@ import Figure from '../components/Figure.astro';
         <Video name="ladle-plot-1" label="Ladle design and pouring policy learning plots" />
       </div>
     </Panel>
-    <Panel flip id="stage-3">
+    <Panel id="stage-3">
       <span class="lab">Stage 3</span>
       <h3>Co-design with a human model</h3>
       <p class="ph">Describe the simulated arm, what is optimized jointly, and the key result.</p>
       <Video slot="visual" name="spoon-pair" label="Spoon design comparison" />
     </Panel>
-    <Panel>
+    <Panel flip>
       <span class="lab">Ongoing</span>
       <h3>MS-Human-700 upper body</h3>
       <ul class="arrows">

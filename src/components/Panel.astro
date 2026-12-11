@@ -6,12 +6,16 @@ const { flip = false, id } = Astro.props;
 <article class:list={['panel', { flip }]} id={id}>
   <div class="t"><slot /></div>
   <div class="vis"><slot name="visual" /></div>
+  {Astro.slots.has('after') && <div class="after"><slot name="after" /></div>}
 </article>
 
 <style is:global>
   .panel { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 48px); align-items: center; border: 1px solid var(--edge); border-radius: 16px; padding: clamp(18px, 2.4vw, 34px); margin-bottom: clamp(24px, 3vw, 36px); }
   .panel.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); }
   .panel.flip .vis { order: -1; }
+  .panel .after { grid-column: 1 / -1; }
+  .panel .vis .white { background: #fff; border-radius: 10px; overflow: hidden; }
+  .panel .vis .white video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
   .panel .t { display: flex; flex-direction: column; gap: 16px; padding-block: 8px; }
   .panel .vis > video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; background: #000; }
   .panel .vis .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
