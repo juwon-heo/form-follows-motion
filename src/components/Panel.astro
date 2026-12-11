@@ -14,8 +14,8 @@ const { flip = false, id } = Astro.props;
   .panel.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); }
   .panel.flip .vis { order: -1; }
   .panel .after { grid-column: 1 / -1; }
-  .panel .vis .white { background: #fff; border-radius: 10px; overflow: hidden; }
-  .panel .vis .white video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+  .panel .white { background: #fff; border-radius: 10px; overflow: hidden; }
+  .panel .white video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
   .panel .t { display: flex; flex-direction: column; gap: 16px; padding-block: 8px; }
   .panel .vis > video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; background: #000; }
   .panel .vis .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

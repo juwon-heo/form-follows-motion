@@ -33,10 +33,10 @@ import Figure from '../components/Figure.astro';
         <li>Design only: 95.2%</li>
         <li>Joint, best case (tilt 116.8°): 100%</li>
       </ul>
-      <div slot="visual" class="white">
+      <Figure slot="visual" name="cup-shapes" alt="Four cup shapes in 3D and tilted side views: start design, behavior only, design only, joint" caption="Cup shapes redrawn from the learned parameters: (a) start, (b) behavior only, (c) design only, (d) joint, best case" />
+      <div slot="after" class="white">
         <Video name="cup-pour" label="Joint learning of cup design and pour angle with the receiver moved 1.0 farther: cup shape, pouring pose and learning curves" />
       </div>
-      <Figure slot="after" name="cup-shapes" alt="Four cup shapes in 3D and tilted side views: start design, behavior only, design only, joint" caption="Cup shapes redrawn from the learned parameters: (a) start, (b) behavior only, (c) design only, (d) joint, best case" />
     </Panel>
     <Panel flip>
       <span class="lab">Finding</span>
