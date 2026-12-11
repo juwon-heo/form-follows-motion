@@ -1,0 +1,63 @@
+---
+import { runs } from '../data/runs';
+const start = runs.findIndex((r) => r.id === '12');
+---
+<div class="runs" id="runs">
+  {runs.map((r, i) => (
+    <button class:list={['run', { part: r.status === 1, ok: r.status === 2 }]} data-i={i} aria-pressed={String(i === start)}>
+      {r.id}<i></i>
+    </button>
+  ))}
+</div>
+<div class="key"><span style="--c:#555">No success</span><span style="--c:var(--org)">Reached the mouth</span><span style="--c:var(--grn)">Success</span></div>
+<div class="rdet" id="rdet" aria-live="polite"></div>
+<script type="application/json" id="runs-data" set:html={JSON.stringify(runs)} />
+
+<style>
+  .runs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+  .run { min-height: 52px; border-radius: 8px; border: 1px solid #333; background: #141414; color: #ddd; font: 600 13px var(--body); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .run i { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+  .run.ok i { background: var(--grn); }
+  .run.part i { background: var(--org); }
+  .run[aria-pressed='true'] { border-color: #fff; background: #202020; }
+  .key { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--mut); margin-top: 10px; }
+  .key span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--c); }
+  .rdet { margin-top: 14px; border: 1px solid var(--edge); border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .rdet :global(small) { display: block; color: var(--mut); font-size: 13px; }
+  .rdet :global(strong) { color: #fff; font-weight: 500; }
+  @media (max-width: 720px) {
+    .runs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .rdet { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  type Run = { id: string; change: string; gens: string; time?: string; result: string };
+  const runs: Run[] = JSON.parse(document.getElementById('runs-data')!.textContent!);
+  const strip = document.getElementById('runs')!;
+  const det = document.getElementById('rdet')!;
+
+  function cell(label: string, value: string) {
+    const d = document.createElement('div');
+    const s = document.createElement('small');
+    const b = document.createElement('strong');
+    s.textContent = label;
+    b.textContent = value;
+    d.append(s, b);
+    return d;
+  }
+  function pick(i: number) {
+    const r = runs[i];
+    [...strip.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    det.replaceChildren(
+      cell(`es_mj_${r.id} · what changed`, r.change),
+      cell('Generations', r.time ? `${r.gens} (${r.time})` : r.gens),
+      cell('Result', r.result),
+    );
+  }
+  strip.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.run');
+    if (b) pick(Number(b.dataset.i));
+  });
+  pick(Number(strip.querySelector('[aria-pressed="true"]')?.getAttribute('data-i') ?? 0));
+</script>

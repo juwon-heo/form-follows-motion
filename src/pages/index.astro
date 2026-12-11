@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import Illustration from '../components/Illustration.astro';
+import Video from '../components/Video.astro';
+import { u } from '../lib/url';
+---
+<Base current="home">
+  <section class="wrap hero">
+    <h1>How do we give <span class="o">designers</span> ownership in <span class="g">AI-generated designs</span>?</h1>
+    <p class="ph">One line on what the lab does: co-designing the form of everyday objects together with the human motion that uses them.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="reel">
+      <Video name="ladle-scoop" label="Ladle shape and scooping motion learned together in simulation" autoplay />
+      <span class="tag">Ladle shape and scooping motion, learned together</span>
+    </div>
+  </div>
+
+  <section class="wrap intro">
+    <h2>Form Follows Motion</h2>
+    <p class="ph"><b>Form Follows Motion</b> studies how an object's shape and the motion that uses it can be searched together, from problems with known answers to a muscle-driven human model.</p>
+    <p class="ph">Second paragraph: who runs the project, where, and with which partners.</p>
+    <a class="btn" href={u('/overview/')}>Our research</a>
+  </section>
+
+  <section class="wrap">
+    <Panel>
+      <span class="lab">Stage 1</span>
+      <h3>Optimization toward a known solution</h3>
+      <p class="ph">The ramp profile is optimized for the fastest descent; a valid method should converge to the cycloid.</p>
+      <a class="more" href={u('/overview/#stage-1')}>See project overview</a>
+      <Illustration slot="visual" kind="race" />
+    </Panel>
+    <Panel flip>
+      <span class="lab">Stage 2</span>
+      <h3>Joint optimization of form and action</h3>
+      <ul class="arrows">
+        <li>Pouring with cups and beakers</li>
+        <li>Scooping with ladles</li>
+        <li>Carrying and stirring</li>
+        <li class="ph">Fourth task or method</li>
+      </ul>
+      <a class="more" href={u('/overview/#stage-2')}>See project overview</a>
+      <Illustration slot="visual" kind="pour" />
+    </Panel>
+    <Panel>
+      <span class="lab">Stage 3</span>
+      <h3>Co-design with a human model</h3>
+      <p class="ph">A simulated human arm operates the object while its geometry evolves; form and motion converge as coupled pairs.</p>
+      <a class="more" href={u('/overview/#stage-3')}>See project overview</a>
+      <Illustration slot="visual" kind="arm" />
+    </Panel>
+  </section>
+
+  <section class="wrap intro">
+    <span class="lab">Now</span>
+    <h2 class="now">Muscle-driven upper body</h2>
+    <p>The arm and neck now run on MS-Human-700 in MuJoCo: 220 muscles across both arms, the neck and the shoulder blades, eating with a 19 cm spoon. After thirteen evolution-strategy runs, the twelfth found the first successes.</p>
+    <a class="btn line" href={u('/history/')}>See the run log</a>
+  </section>
+  <div class="wrap last">
+    <div class="reel">
+      <Video name="spoon-pair" label="Spoon design comparison in simulation" />
+      <span class="tag ph">Replace with the MS-Human-700 eating clip</span>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; padding-block: clamp(48px, 6vw, 80px) clamp(28px, 3vw, 40px); }
+  .hero p { font-size: 15px; max-width: 40ch; padding-top: 12px; }
+  .intro { text-align: center; padding-block: clamp(64px, 8vw, 110px); }
+  .intro h2 { margin-bottom: 22px; }
+  .intro .now { margin-top: 8px; }
+  .intro p { max-width: 640px; margin: 0 auto 18px; }
+  .intro b { color: #e6e6e6; font-weight: 500; }
+  .intro .btn { margin-top: 14px; }
+  .last { padding-bottom: clamp(64px, 8vw, 110px); }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero p { padding-top: 0; }
+  }
+</style>

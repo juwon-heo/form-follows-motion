@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import Illustration from '../components/Illustration.astro';
+import Video from '../components/Video.astro';
+---
+<Base title="Project Overview" current="overview">
+  <section class="wrap phead">
+    <h2>Project Overview</h2>
+    <p class="ph">One or two sentences that frame the whole project. Grey text is placeholder throughout.</p>
+  </section>
+  <section class="wrap body">
+    <Panel id="stage-1">
+      <span class="lab">Stage 1</span>
+      <h3>Optimization toward a known solution</h3>
+      <p class="ph">Describe the known-answer test: what is optimized, how the shape is represented, and why convergence to the cycloid validates the method.</p>
+      <Illustration slot="visual" kind="race" />
+    </Panel>
+    <Panel flip id="stage-2">
+      <span class="lab">Stage 2</span>
+      <h3>Joint optimization of form and action</h3>
+      <p class="ph">Describe the particle simulations: objects, tasks, how the agent edits the shape and how the score is defined.</p>
+      <Video slot="visual" name="ladle-stir" label="Ladle stirring simulation" />
+    </Panel>
+    <Panel>
+      <span class="lab">Finding</span>
+      <h3>Representation matters</h3>
+      <p class="ph">Explain why the shape representation changed and what that did to learning.</p>
+      <div slot="visual" class="duo">
+        <Video name="ladle-blender" label="Ladle simulation in Blender" />
+        <Video name="ladle-plot-1" label="Ladle design and pouring policy learning plots" />
+      </div>
+    </Panel>
+    <Panel flip id="stage-3">
+      <span class="lab">Stage 3</span>
+      <h3>Co-design with a human model</h3>
+      <p class="ph">Describe the simulated arm, what is optimized jointly, and the key result.</p>
+      <Video slot="visual" name="spoon-pair" label="Spoon design comparison" />
+    </Panel>
+    <Panel>
+      <span class="lab">Ongoing</span>
+      <h3>MS-Human-700 upper body</h3>
+      <ul class="arrows">
+        <li>Arm: MoBL-ARMS, same muscle forces as User-in-the-Box</li>
+        <li>Neck and trunk: Bruno 2015, 54 neck muscles</li>
+        <li>Fatigue: 3CC-r added in the environment code</li>
+      </ul>
+      <div slot="visual" class="blank">Image or video</div>
+    </Panel>
+  </section>
+</Base>
+
+<style>
+  .body { padding-bottom: 80px; }
+</style>

@@ -1,0 +1,19 @@
+---
+import { u } from '../lib/url';
+import { lab } from '../data/site';
+---
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href={u('/')}><i>F</i><span>Form Follows Motion<br />Design &amp; Motion Lab</span></a>
+    <span class="ph">{lab.email}</span>
+    <span>© {new Date().getFullYear()} {lab.university}</span>
+  </div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--line); padding-block: 40px; font-size: 14px; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .brand i { width: 30px; height: 30px; border: 1.5px solid #fff; display: grid; place-items: center; font: 700 15px var(--display); font-style: normal; }
+  .brand span { font: 400 15px/1.15 var(--body); }
+</style>

@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import RunStrip from '../components/RunStrip.astro';
+import Video from '../components/Video.astro';
+
+// Newest first. stage: 1 | 2 | 3. Grey text is placeholder.
+const events = [
+  { stage: 3, date: 'Dec 1–4, 2026', title: 'MS-Human-700 eating scene, ES runs 01–13', runs: true },
+  { stage: 2, date: 'Dec 2026', title: 'Ladle design and pouring policy', note: 'Short note on what changed in this run and what was learned.', videos: ['ladle-plot-2', 'ladle-plot-3'] },
+  { stage: 3, date: 'Nov 26, 2026', title: 'Plan C, stage 1: arm model', note: 'Short note on this milestone.' },
+  { stage: 1, date: 'Month 2026', title: 'Cycloid ramp, 2D and 3D', note: 'Short note on this milestone.' },
+];
+---
+<Base title="Project History" current="history">
+  <section class="wrap phead">
+    <h2>Project History</h2>
+    <p class="ph">A running log of experiments, newest first.</p>
+    <div class="chips" id="hchips">
+      <button class="chip" data-h="all" aria-pressed="true">All</button>
+      <button class="chip" data-h="1" aria-pressed="false">Stage 1</button>
+      <button class="chip" data-h="2" aria-pressed="false">Stage 2</button>
+      <button class="chip" data-h="3" aria-pressed="false">Stage 3</button>
+    </div>
+  </section>
+  <section class="wrap tl">
+    {events.map((e) => (
+      <div class="ev" data-s={e.stage}>
+        <time>{e.date}</time>
+        <div>
+          <h3>{e.title}</h3>
+          {e.runs ? (
+            <Fragment>
+              <p>Upper body with 220 muscles (137 after removing the left arm). Pick a run to see what changed and what happened.</p>
+              <RunStrip />
+            </Fragment>
+          ) : (
+            <p class="ph">{e.note}</p>
+          )}
+          {e.videos && (
+            <div class="vids">
+              {e.videos.map((v) => <Video name={v} label={e.title} />)}
+            </div>
+          )}
+        </div>
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .tl { padding-bottom: 80px; }
+  .ev { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 24px; padding-block: 28px; border-top: 1px solid var(--line); }
+  .ev time { color: #fff; font: 500 15px var(--display); }
+  .ev h3 { font-size: 22px; margin-bottom: 8px; }
+  .vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; margin-top: 16px; }
+  .vids :global(video) { border-radius: 10px; aspect-ratio: 16 / 9; object-fit: cover; background: #000; width: 100%; }
+  @media (max-width: 720px) { .ev { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+</style>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('#hchips .chip')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    document.querySelectorAll<HTMLElement>('.ev').forEach((e) => {
+      e.style.display = c.dataset.h === 'all' || e.dataset.s === c.dataset.h ? '' : 'none';
+    });
+  }));
+</script>
