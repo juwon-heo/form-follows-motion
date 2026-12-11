@@ -4,11 +4,12 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { u } from '../lib/url';
 
-interface Props { title?: string; description?: string; current?: string }
+interface Props { title?: string; description?: string; current?: string; theme?: 'dark' | 'light' }
 const {
   title,
   description = 'Form Follows Motion studies how an object\'s shape and the human motion that uses it can be designed together.',
   current = 'home',
+  theme = 'dark',
 } = Astro.props;
 const fullTitle = title ? `${title} · Form Follows Motion` : 'Form Follows Motion';
 ---
@@ -24,7 +25,7 @@ const fullTitle = title ? `${title} · Form Follows Motion` : 'Form Follows Moti
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body class={theme === 'light' ? 'light' : undefined}>
     <Header current={current} />
     <main class="page"><slot /></main>
     <Footer />

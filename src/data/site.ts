@@ -9,6 +9,7 @@ export const lab = {
 
 export const nav = [
   { key: 'home', label: 'Home', href: '/' },
+  { key: 'research', label: 'Research', href: '/research/' },
   { key: 'overview', label: 'Project Overview', href: '/overview/' },
   { key: 'history', label: 'Project History', href: '/history/' },
   { key: 'people', label: 'Our Team', href: '/people/' },

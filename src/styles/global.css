@@ -63,3 +63,12 @@ img, video { max-width: 100%; display: block; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media (max-width: 600px) { .reel .tag { font-size: 12px; left: 10px; bottom: 10px; max-width: calc(100% - 20px); } }
+
+/* Light pages (Base theme="light"): white ground, dark ink. */
+body.light { color-scheme: light; --bg: #ffffff; --bar: #ffffff; --ink: #1f1f1f; --txt: #444746; --mut: #5f6368; --line: #e3e3e3; --edge: #d0d0d0; }
+body.light .top { background: rgba(255, 255, 255, 0.92); box-shadow: 0 1px 0 var(--line); }
+body.light .top .brand, body.light .top .menu a, body.light .foot .brand { color: #1f1f1f; }
+body.light .top .brand i, body.light .foot .brand i { border-color: #1f1f1f; }
+body.light .top .menu a[aria-current='page'] { box-shadow: inset 0 -1px #1f1f1f; }
+body.light .top .burger { color: #1f1f1f; border-color: #c4c4c4; }
+body.light :focus-visible { outline-color: #1f1f1f; }

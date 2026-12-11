@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import { projects, experiments } from '../data/research';
+import { u } from '../lib/url';
+const img = (n: string) => u(`media/research/${n}.jpg`);
+---
+<Base title="Research" current="research" theme="light">
+  <section class="wrap hero">
+    <span class="kicker">Research</span>
+    <h1>We design everyday objects together with the human motions that use them</h1>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec-head">
+      <div>
+        <h2>Projects</h2>
+        <p class="sub">Three stages, from a curve with a known answer to a muscle-driven human body.</p>
+      </div>
+      <a class="pill" href={u('/overview/')}>View overview</a>
+    </div>
+  </section>
+
+  <section class="rail-wrap" aria-label="Projects">
+    <div class="rail" id="rail" tabindex="0">
+      {projects.map((p) => (
+        <article class="card">
+          <a class="media" href={u(p.href)} tabindex="-1" aria-hidden="true">
+            {p.illustration ? <Illustration kind={p.illustration as 'race'} /> : <img src={img(p.image!)} alt="" loading="lazy" />}
+          </a>
+          <h3><a href={u(p.href)}>{p.title}</a></h3>
+          <p>{p.text}</p>
+          <span class="meta">{p.stage}</span>
+        </article>
+      ))}
+    </div>
+    <div class="wrap">
+      <div class="arrowsbar">
+        <button id="prev" aria-label="Previous projects" disabled>‹</button>
+        <button id="next" aria-label="Next projects">›</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec latest">
+    <div class="sec-head">
+      <h2>Recent experiments</h2>
+      <a class="pill" href={u('/history/')}>View project history</a>
+    </div>
+    <ul class="list">
+      {experiments.map((e) => (
+        <li>
+          <div class="txt">
+            <h3><a href={u(e.href)}>{e.title}</a></h3>
+            <div class="meta"><span>{e.date}</span><span>{e.stage}</span><a href={u(e.href)} tabindex="-1" aria-hidden="true">Learn more ›</a></div>
+          </div>
+          <img class="sq" src={img(e.image)} alt="" loading="lazy" />
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero { text-align: center; padding-block: clamp(56px, 8vw, 110px) clamp(48px, 6vw, 90px); }
+  .kicker { display: block; color: var(--txt); font-size: 17px; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -0.035em; max-width: 18ch; margin-inline: auto; }
+
+  .sec { padding-bottom: 32px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(28px, 2.8vw, 38px); }
+  .sub { font: 400 clamp(20px, 2vw, 28px)/1.25 var(--display); color: var(--txt); letter-spacing: -0.02em; max-width: 30ch; margin-top: 4px; }
+  .pill { border: 1px solid var(--edge); border-radius: 999px; padding: 9px 18px; text-decoration: none; color: var(--ink); font-size: 15px; white-space: nowrap; }
+  .pill:hover { background: #f1f3f4; }
+
+  /* Horizontal rail that starts at the content edge and bleeds to the right. */
+  .rail-wrap { padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+  .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(400px, 78vw); gap: clamp(20px, 3vw, 44px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; --edge-x: calc(max((100% - 1180px) / 2, 0px) + max(4vw, 16px)); padding-inline: var(--edge-x); scroll-padding-inline: var(--edge-x); }
+  .rail::-webkit-scrollbar { display: none; }
+  .card { scroll-snap-align: start; }
+  .media { display: block; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #f1f3f4; margin-bottom: 18px; outline: 1px solid var(--line); outline-offset: -1px; }
+  .media img, .media :global(.ill), .media :global(svg) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card img { transition: transform 0.4s ease; }
+  .card:hover img { transform: scale(1.03); }
+  .card h3 { font-size: 21px; margin-bottom: 8px; }
+  .card h3 a, .list h3 a { text-decoration: none; }
+  .card h3 a:hover, .list h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .card p { color: var(--txt); font-size: 16px; }
+  .card .meta { display: block; margin-top: 14px; color: var(--mut); font-size: 14px; }
+  .arrowsbar { display: inline-flex; gap: 4px; margin-top: 28px; background: #f1f3f4; border-radius: 999px; padding: 4px; }
+  .arrowsbar button { width: 44px; height: 36px; border: 0; border-radius: 999px; background: transparent; font-size: 24px; line-height: 1; color: var(--ink); cursor: pointer; }
+  .arrowsbar button:hover:not(:disabled) { background: #e3e3e3; }
+  .arrowsbar button:disabled { color: #bdbdbd; cursor: default; }
+
+  .latest { padding-block: clamp(56px, 7vw, 96px); }
+  .list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 80px); }
+  .list li { display: grid; grid-template-columns: minmax(0, 1fr) clamp(120px, 15vw, 190px); gap: 24px; align-items: center; padding-block: 28px; border-bottom: 1px solid var(--line); }
+  .list h3 { font-size: clamp(21px, 2vw, 28px); line-height: 1.2; }
+  .list .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; color: var(--txt); font-size: 15px; }
+  .list .meta a { text-decoration: none; color: var(--ink); }
+  .sq { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; background: #f1f3f4; border: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .list { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .card img { transition: none; } }
+</style>
+
+<script>
+  const rail = document.getElementById('rail')!;
+  const prev = document.getElementById('prev') as HTMLButtonElement;
+  const next = document.getElementById('next') as HTMLButtonElement;
+  const step = () => (rail.querySelector('.card') as HTMLElement).offsetWidth + 32;
+  const sync = () => {
+    prev.disabled = rail.scrollLeft < 4;
+    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+  };
+  prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+  rail.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  sync();
+</script>
