@@ -2,7 +2,7 @@
 // Line drawings on grid paper that animate on hover, focus or tap.
 interface Props { kind: 'race' | 'pour' | 'arm'; label?: string }
 const { kind, label } = Astro.props;
-const aria = label ?? { race: 'Play the ball race drawing', pour: 'Play the pouring drawing', arm: 'Play the arm drawing' }[kind];
+const aria = label ?? { race: 'Play the ball race drawing', pour: 'Play the pouring drawing', arm: 'Play the arm and spoon drawing' }[kind];
 ---
 <div class="ill" data-ill={kind} tabindex="0" role="button" aria-label={aria}>
   <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
@@ -51,7 +51,8 @@ const aria = label ?? { race: 'Play the ball race drawing', pour: 'Play the pour
           <path class="gk" d="M160 206 Q 230 196 300 158" />
           <line class="k" x1="150" y1="205" x2="292" y2="160" />
           <circle class="k" cx="292" cy="160" r="8" fill="var(--pan)" />
-          <path class="k" d="M285 120 L310 112 L322 152 L298 160 Z" fill="var(--pan)" />
+          <line class="k spoon" x1="296" y1="157" x2="327" y2="133" />
+          <ellipse class="k" cx="335" cy="126" rx="7" ry="11" transform="rotate(52 335 126)" fill="var(--pan)" />
         </g>
         <circle class="k" cx="150" cy="205" r="9" fill="var(--pan)" />
         <text x="66" y="50">shoulder</text>
@@ -80,7 +81,7 @@ const aria = label ?? { race: 'Play the ball race drawing', pour: 'Play the pour
   @keyframes ffm-fall { 0%, 40% { opacity: 0; transform: translate(0, -60px); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
   .ill .fore { transform-box: view-box; transform-origin: 150px 205px; }
   .ill.play .fore { animation: ffm-swing 2.4s ease-in-out; }
-  @keyframes ffm-swing { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-42deg); } }
+  @keyframes ffm-swing { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-26deg); } }
   .ill.play .mus { animation: ffm-flex 2.4s ease-in-out; }
   @keyframes ffm-flex { 0%, 100% { stroke-width: 2.2; } 50% { stroke-width: 4.5; } }
 </style>
