@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { u } from '../lib/url';
+
+interface Props { title?: string; description?: string; current?: string }
+const {
+  title,
+  description = 'Form Follows Motion studies how an object\'s shape and the human motion that uses it can be designed together.',
+  current = 'home',
+} = Astro.props;
+const fullTitle = title ? `${title} · Form Follows Motion` : 'Form Follows Motion';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={u('favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Header current={current} />
+    <main class="page"><slot /></main>
+    <Footer />
+
+    <dialog id="lightbox" aria-label="Video">
+      <button id="lightbox-close" aria-label="Close">×</button>
+      <video id="lightbox-video" controls playsinline></video>
+    </dialog>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <pattern id="gp" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0 L0 0 0 50" fill="none" stroke="var(--grd)" stroke-width="1.2" /></pattern>
+        <g id="grid"><rect width="400" height="300" fill="var(--pan)" /><rect width="400" height="300" fill="url(#gp)" /></g>
+      </defs>
+    </svg>
+  </body>
+</html>
+
+<style is:global>
+  .page { animation: fade 0.4s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  dialog#lightbox { border: 0; padding: 0; background: #000; max-width: min(1280px, 94vw); border-radius: 10px; }
+  dialog#lightbox::backdrop { background: rgba(0, 0, 0, 0.85); }
+  dialog#lightbox video { max-height: 86vh; width: auto; }
+  #lightbox-close { position: absolute; top: 8px; right: 8px; z-index: 2; min-width: 44px; min-height: 44px; border-radius: 22px; border: 0; background: rgba(255, 255, 255, 0.15); color: #fff; font-size: 22px; cursor: pointer; }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Muted videos marked data-auto play only while on screen.
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting && !reduce) v.play().catch(() => {});
+      else v.pause();
+    }),
+    { threshold: 0.3 },
+  );
+  document.querySelectorAll<HTMLVideoElement>('video[data-auto]').forEach((v) => io.observe(v));
+
+  // Click any [data-zoom] to open its video large.
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+  const dv = document.getElementById('lightbox-video') as HTMLVideoElement;
+  const close = () => { dv.pause(); dlg.close(); };
+  document.querySelectorAll<HTMLElement>('[data-zoom]').forEach((el) =>
+    el.addEventListener('click', () => { dv.src = el.dataset.zoom!; dlg.showModal(); dv.play().catch(() => {}); }),
+  );
+  document.getElementById('lightbox-close')!.addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => dv.pause());
+</script>

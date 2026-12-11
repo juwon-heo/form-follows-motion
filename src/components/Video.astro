@@ -1,0 +1,19 @@
+---
+// Muted looping clip that plays while on screen and opens large on click.
+import { u } from '../lib/url';
+interface Props { name: string; label: string; autoplay?: boolean }
+const { name, label, autoplay = false } = Astro.props;
+const src = u(`media/${name}.mp4`);
+---
+<video
+  src={src}
+  poster={u(`media/${name}.jpg`)}
+  muted
+  loop
+  playsinline
+  preload="metadata"
+  autoplay={autoplay}
+  data-auto={autoplay ? undefined : ''}
+  data-zoom={src}
+  aria-label={label}
+></video>
