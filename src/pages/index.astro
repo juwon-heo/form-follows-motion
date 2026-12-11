@@ -16,6 +16,10 @@ import { u } from '../lib/url';
       <Video name="ladle-scoop" label="Ladle shape and scooping motion learned together in simulation" autoplay />
       <span class="tag">Ladle shape and scooping motion, learned together</span>
     </div>
+    <div class="reel fit">
+      <Video name="ladle-plot-1" label="Joint learning of ladle design and pouring policy: design, pouring pose and learning curves" autoplay />
+      <span class="tag">Ladle design and pouring policy, learning in progress</span>
+    </div>
   </div>
 
   <section class="wrap intro">
@@ -77,6 +81,8 @@ import { u } from '../lib/url';
   .intro p { max-width: 640px; margin: 0 auto 18px; }
   .intro b { color: #e6e6e6; font-weight: 500; }
   .intro .btn { margin-top: 14px; }
+  .reel.fit { margin-top: 16px; background: #fff; }
+  .reel.fit :global(video) { object-fit: contain; }
   .last { padding-bottom: clamp(64px, 8vw, 110px); }
   @media (max-width: 760px) {
     .hero { grid-template-columns: minmax(0, 1fr); }
