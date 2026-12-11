@@ -2,7 +2,7 @@
 // `href` is relative to the site root; u() adds the base path.
 
 export const projects = [
-  { title: 'Cycloid ramp', stage: 'Stage 1', text: 'A known-answer test: the optimizer should rediscover the fastest-descent curve.', illustration: 'race', href: '/overview/#stage-1' },
+  { title: 'Cycloid ramp', stage: 'Stage 1', text: 'A known-answer test: the optimizer should rediscover the fastest-descent curve.', image: 'card-cycloid', href: '/overview/#stage-1' },
   { title: 'Ladle and scooping', stage: 'Stage 2', text: 'Ladle shape and scooping motion learned together in simulation.', image: 'card-ladle', href: '/overview/#stage-2' },
   { title: 'Cup and pour angle', stage: 'Stage 2', text: 'Learning cup shape and tilt together lands every particle in the receiver.', image: 'card-cup', href: '/overview/#stage-2' },
   { title: 'Muscle-driven eating', stage: 'Stage 3', text: 'A 220-muscle upper body brings a spoon to the mouth with MS-Human-700.', image: 'card-eat', href: '/overview/#stage-3' },
