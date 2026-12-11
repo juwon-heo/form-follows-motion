@@ -18,8 +18,6 @@ npm run build      # outputs the finished site to dist/
 |---|---|
 | Lab name, address, email, menu | `src/data/site.ts` |
 | People | `src/data/people.ts` (photos go in `public/media/people/`) |
-| Publications | `src/data/publications.ts` |
-| Literature list | `src/data/literature.ts` |
 | ES run log (history page) | `src/data/runs.ts` |
 | Page text | `src/pages/*.astro` |
 | Colours and fonts | `src/styles/global.css` |

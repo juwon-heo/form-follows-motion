@@ -12,7 +12,5 @@ export const nav = [
   { key: 'overview', label: 'Project Overview', href: '/overview/' },
   { key: 'history', label: 'Project History', href: '/history/' },
   { key: 'people', label: 'Our Team', href: '/people/' },
-  { key: 'publications', label: 'Publications', href: '/publications/' },
-  { key: 'literature', label: 'Literature Research', href: '/literature/' },
   { key: 'contact', label: 'Contact Us', href: '/contact/' },
 ];
