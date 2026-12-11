@@ -1,0 +1,17 @@
+---
+// Still image with a caption; click opens the full-size file in a new tab.
+import { u } from '../lib/url';
+interface Props { name: string; alt: string; caption?: string }
+const { name, alt, caption } = Astro.props;
+const src = u(`media/${name}.jpg`);
+---
+<figure class="fig">
+  <a href={src} target="_blank" rel="noopener"><img src={src} alt={alt} loading="lazy" decoding="async" /></a>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .fig { margin: 0; }
+  .fig img { display: block; width: 100%; height: auto; border-radius: 10px; background: #111; }
+  .fig figcaption { margin-top: 8px; font-size: 13px; color: var(--mut); }
+</style>

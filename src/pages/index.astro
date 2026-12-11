@@ -57,13 +57,13 @@ import { u } from '../lib/url';
   <section class="wrap intro">
     <span class="lab">Now</span>
     <h2 class="now">Muscle-driven upper body</h2>
-    <p>The arm and neck now run on MS-Human-700 in MuJoCo: 220 muscles across both arms, the neck and the shoulder blades, eating with a 19 cm spoon. After thirteen evolution-strategy runs, the twelfth found the first successes.</p>
+    <p>The arm and neck now run on MS-Human-700 in MuJoCo: 220 muscles across both arms, the neck and the shoulder blades, eating with a 19 cm spoon. Run 12 found the first successes by bowing the head; run 13 penalized that, and the arm learned to lift the spoon instead.</p>
     <a class="btn line" href={u('/history/')}>See the run log</a>
   </section>
   <div class="wrap last">
     <div class="reel">
-      <Video name="spoon-pair" label="Spoon design comparison in simulation" />
-      <span class="tag ph">Replace with the MS-Human-700 eating clip</span>
+      <Video name="ms13-front" label="Run 13 final policy: the muscle-driven arm brings the spoon to the mouth" />
+      <span class="tag">Run 13, final policy: arm raised, spoon into the mouth in 1.2 s</span>
     </div>
   </div>
 </Base>
