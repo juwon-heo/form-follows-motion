@@ -1,6 +1,6 @@
 // Site-wide settings. Grey text on the site marks placeholder copy: replace it here.
 export const lab = {
-  name: 'Design & Motion Lab',            // placeholder
+  name: 'Digital Media Lab',            // placeholder
   university: 'Yonsei University',
   department: 'Department of Integrated Design',
   address: 'Department of Integrated Design, Yonsei University, Seoul', // placeholder
